@@ -1,0 +1,55 @@
+import 'package:bounce/bounce.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:WAkSHW/views/widget/my_text_widget.dart';
+
+class HeaderAppBar extends StatelessWidget {
+  final String title;
+  final VoidCallback? onTap;
+  final Widget? lastItem;
+  final double? paddingTop;
+  final double? paddingLeft;
+  final double? paddingRight;
+  final double? paddingBottom;
+
+  const HeaderAppBar({
+    super.key,
+    required this.title,
+    this.onTap,
+    this.lastItem,
+    this.paddingTop,
+    this.paddingLeft,
+    this.paddingRight,
+    this.paddingBottom,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(
+        top: paddingTop ?? 50,
+        left: paddingLeft ?? 16,
+        right: paddingRight ?? 16,
+        bottom: paddingBottom ?? 16,
+      ),
+      child: Row(
+        children: [
+          Bounce(
+            onTap: onTap ?? () => Get.back(),
+            child: Icon(Icons.arrow_back_ios, color: Colors.black, size: 24),
+          ),
+          Expanded(
+            child: MyText(
+              text: title,
+              size: 20,
+              weight: FontWeight.w600,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          lastItem ?? const Gap(24), // Keeps title centered if no last item
+        ],
+      ),
+    );
+  }
+}
